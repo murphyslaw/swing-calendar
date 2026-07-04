@@ -1,13 +1,22 @@
 # Berlin Swing Dance Event Listings
 
-### Usage
+### Setup
 
-Make sure to install Deno:
+Install Deno:
 https://docs.deno.com/runtime/getting_started/installation
 
-Then start the project in development mode:
+Copy and edit `.env` file:
 
+```bash
+cp .env.sample .env
+edit .env
 ```
+
+### Development
+
+Start the project in development mode:
+
+```bash
 deno task dev
 ```
 

@@ -1,2 +1,4 @@
 .deno
 node_modules
+.env*
+!.env.sample
