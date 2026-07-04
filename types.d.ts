@@ -18,7 +18,6 @@ export type RecurrenceRule = string;
 
 export interface Event {
   id: string;
-  status: "confirmed";
   created: IsoDate;
   updated: IsoDate;
   summary: string;
@@ -28,7 +27,6 @@ export interface Event {
   start: IsoDate;
   end: IsoDate;
   recurrence?: RecurrenceRule;
-  eventType: "default";
   liveMusic: boolean;
   lessons: boolean;
 }

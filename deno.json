@@ -5,7 +5,8 @@
     "dev": "vite",
     "build": "vite build",
     "start": "deno serve -A _fresh/server.js",
-    "update": "deno run -A -r jsr:@fresh/update ."
+    "update": "deno run -A -r jsr:@fresh/update .",
+    "parse": "deno run --allow-read --allow-env --allow-net --env-file scripts/parse.ts"
   },
   "lint": {
     "rules": {
@@ -23,6 +24,8 @@
     "@components/": "./components/",
     "@islands/": "./islands/",
     "@routes/": "./routes/",
+    "@scripts/": "./scripts/",
+    "@utils/": "./utils/",
     "daisyui": "npm:daisyui@^5.6.10",
     "fresh": "jsr:@fresh/core@^2.3.3",
     "preact": "npm:preact@^10.29.1",
@@ -38,7 +41,8 @@
       "dom",
       "dom.asynciterable",
       "dom.iterable",
-      "deno.ns"
+      "deno.ns",
+      "deno.unstable"
     ],
     "jsx": "precompile",
     "jsxImportSource": "preact",
@@ -61,5 +65,6 @@
     "types": [
       "vite/client"
     ]
-  }
+  },
+  "unstable": ["kv"]
 }

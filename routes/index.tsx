@@ -1,8 +1,8 @@
 import { Event } from "@/types.d.ts";
-import { define } from "@/utils.ts";
+import { config, define } from "@/utils.ts";
+import { EventStorage } from "@/utils/db.ts";
 import { EventSummary } from "@components/EventSummary.tsx";
-import { HttpError, page } from "fresh";
-import { randomUUID } from "node:crypto";
+import { page } from "fresh";
 
 interface Data {
   events: Event[];
@@ -10,69 +10,7 @@ interface Data {
 
 export const handler = define.handlers({
   async GET() {
-    const events: Data["events"] = [
-      {
-        id: randomUUID(),
-        status: "confirmed",
-        created: "2011-12-06T13:58:27.000Z",
-        updated: "2011-12-06T13:58:27.000Z",
-        summary: "Jump For Joy - Cooldown Party!",
-        description:
-          "The cooldown and goodbye party on sunday will take place in the Haus der Sinne. In this location, we will have two dance floors, with DJ Mosquito Hopkins (Hamburg) playing on the upper floor. On the lower floor, we intend to have a sign-up to play policy, i.e., if you feel like you have the swingingest grooves in your music collection, you can be the DJ for a smaller set. No previous experience needed, just bring your music!\n\nThis party will start a bit earlier than the previous two parties (20:00, might be subject to change) , on account of people leaving sunday night. This party is free for workshop participants, and costs 4€ for non-participants. \n\nWeb: http://www.jumpforjoyberlin.de/html/parties.html\n\n-pt",
-        location:
-          "Ystader Straße 10, 10437 Berlin, Deutschland (Jump For Joy Party)",
-        creator: {
-          email: "info@swingbase.de",
-        },
-        start: "2026-07-04T13:00:00.000Z",
-        end: "2026-07-04T15:00:00.000Z",
-        eventType: "default",
-        liveMusic: true,
-        lessons: true,
-      },
-      {
-        id: randomUUID(),
-        status: "confirmed",
-        created: "2011-12-06T13:58:27.000Z",
-        updated: "2011-12-06T13:58:27.000Z",
-        summary: "Jump For Joy - Cooldown Party!",
-        description:
-          "The cooldown and goodbye party on sunday will take place in the Haus der Sinne. In this location, we will have two dance floors, with DJ Mosquito Hopkins (Hamburg) playing on the upper floor. On the lower floor, we intend to have a sign-up to play policy, i.e., if you feel like you have the swingingest grooves in your music collection, you can be the DJ for a smaller set. No previous experience needed, just bring your music!\n\nThis party will start a bit earlier than the previous two parties (20:00, might be subject to change) , on account of people leaving sunday night. This party is free for workshop participants, and costs 4€ for non-participants. \n\nWeb: http://www.jumpforjoyberlin.de/html/parties.html\n\n-pt",
-        location:
-          "Ystader Straße 10, 10437 Berlin, Deutschland (Jump For Joy Party)",
-        creator: {
-          email: "info@swingbase.de",
-        },
-        start: "2026-07-04T17:00:00.000Z",
-        end: "2026-07-04T21:00:00.000Z",
-        eventType: "default",
-        liveMusic: true,
-        lessons: false,
-      },
-      {
-        id: randomUUID(),
-        status: "confirmed",
-        created: "2011-12-06T13:58:27.000Z",
-        updated: "2011-12-06T13:58:27.000Z",
-        summary: "Jump For Joy - Cooldown Party!",
-        description:
-          "The cooldown and goodbye party on sunday will take place in the Haus der Sinne. In this location, we will have two dance floors, with DJ Mosquito Hopkins (Hamburg) playing on the upper floor. On the lower floor, we intend to have a sign-up to play policy, i.e., if you feel like you have the swingingest grooves in your music collection, you can be the DJ for a smaller set. No previous experience needed, just bring your music!\n\nThis party will start a bit earlier than the previous two parties (20:00, might be subject to change) , on account of people leaving sunday night. This party is free for workshop participants, and costs 4€ for non-participants. \n\nWeb: http://www.jumpforjoyberlin.de/html/parties.html\n\n-pt",
-        location:
-          "Ystader Straße 10, 10437 Berlin, Deutschland (Jump For Joy Party)",
-        creator: {
-          email: "info@swingbase.de",
-        },
-        start: "2026-07-06T17:00:00.000Z",
-        end: "2026-07-06T21:00:00.000Z",
-        eventType: "default",
-        liveMusic: false,
-        lessons: false,
-      },
-    ];
-
-    if (!events) {
-      throw new HttpError(404);
-    }
+    const events: Data["events"] = await new EventStorage().list();
 
     const data: Data = {
       events,
@@ -86,15 +24,25 @@ interface GroupedByDate {
   [key: string]: Event[];
 }
 
-export default define.page<typeof handler>(({ data, state }) => {
-  console.log("Shared value ", state.shared, data);
-
+export default define.page<typeof handler>(({ data }) => {
   const eventsGroupedByDate = data.events.reduce(
     (acc: GroupedByDate, event) => {
       const date: string = Temporal.Instant.from(event.start)
-        .toZonedDateTimeISO("Europe/Berlin")
+        .toZonedDateTimeISO(config.timeZone)
         .toPlainDate()
         .toString();
+
+      // filter past events
+      if (
+        date <
+        Temporal.Now.instant()
+          .toZonedDateTimeISO(config.timeZone)
+          .startOfDay()
+          .toPlainDate()
+          .toString()
+      ) {
+        return acc;
+      }
 
       if (!acc[date]) {
         acc[date] = [];
@@ -115,7 +63,7 @@ export default define.page<typeof handler>(({ data, state }) => {
       : undefined;
     const displayDate = (
       <div class={displayDateClasses}>
-        {plainDate.toLocaleString("de-DE", {
+        {plainDate.toLocaleString(config.locale, {
           dateStyle: "full",
         })}
       </div>
