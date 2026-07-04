@@ -3,11 +3,9 @@
 - favicon
 - basic event detail page
   - event description
-- event store
-  - deno kv
-- event parser
 - deployment
   - deno deploy
+- mark cancelled events
 - color overhaul
 - regular sync
   - daily cron job
