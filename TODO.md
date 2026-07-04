@@ -1,0 +1,26 @@
+- footer
+  - impressum
+- favicon
+- basic event detail page
+  - event description
+- event store
+  - deno kv
+- event parser
+- deployment
+  - deno deploy
+- color overhaul
+- regular sync
+  - daily cron job
+- filters
+  - only today
+  - hide past and future per default
+  - include past
+  - include future
+  - with live music
+  - with courses
+- admin
+  - login
+  - add event
+  - update own event
+- different event types
+  - outdoor / indoor
