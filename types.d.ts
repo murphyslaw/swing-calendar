@@ -1,3 +1,10 @@
+export interface Config {
+  timeZone: string;
+  locale: string;
+  calendarId: Email;
+  calendarKey: string;
+}
+
 export type IsoDate = string;
 
 export type Email = `${string}@${string}`;
