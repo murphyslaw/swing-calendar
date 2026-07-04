@@ -1,6 +1,5 @@
 import { Event } from "@/types.d.ts";
 import { IconMap } from "@components/IconMap.tsx";
-import { IconPlay } from "@components/IconPlay.tsx";
 
 export interface Props {
   event: Event;
@@ -20,9 +19,7 @@ export function EventSummary(props: Props) {
     timeStyle: "short",
   });
 
-  const endDate: Temporal.PlainDateTime = Temporal.Instant.from(
-    props.event.start,
-  )
+  const endDate: Temporal.PlainDateTime = Temporal.Instant.from(props.event.end)
     .toZonedDateTimeISO(timeZone)
     .toPlainDateTime();
 
@@ -46,6 +43,20 @@ export function EventSummary(props: Props) {
       </div>
     ) : undefined;
 
+  const displayLocation = props.event.location ? (
+    <div class="opacity-60">{props.event.location}</div>
+  ) : undefined;
+
+  const locationLink = props.event.location ? (
+    <a
+      href={`https://maps.google.com/?q=${props.event.location}`}
+      class="btn btn-square btn-ghost"
+      target="_blank"
+    >
+      <IconMap />
+    </a>
+  ) : undefined;
+
   return (
     <li class="list-row hover:bg-base-200">
       <div class="list-col-grow">
@@ -59,22 +70,12 @@ export function EventSummary(props: Props) {
       <div class="list-col-grow flex flex-col gap-2">
         <div class="text-lg font-bold">{props.event.summary}</div>
 
-        <div class="opacity-60">{props.event.location}</div>
+        {displayLocation}
 
         {badges}
       </div>
 
-      <a
-        href={`https://maps.google.com/?q=${props.event.location}`}
-        class="btn btn-square btn-ghost"
-        target="_blank"
-      >
-        <IconMap />
-      </a>
-
-      <a href={`/events/${props.event.id}`} class="btn btn-square btn-ghost">
-        <IconPlay />
-      </a>
+      {locationLink}
     </li>
   );
 }
