@@ -3,8 +3,6 @@
 - favicon
 - basic event detail page
   - event description
-- deployment
-  - deno deploy
 - mark cancelled events
 - color overhaul
 - regular sync
