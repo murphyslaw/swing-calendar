@@ -1,6 +1,15 @@
-import { Config, Email, Event } from "@/types.d.ts";
-import { config } from "@/utils.ts";
+/**
+ * The script imports external public calendar events into the apps event storage. It normalizes
+ * event data and maps it to the app event schema.
+ *
+ * Usage:
+ *   deno run --allow-env --allow-net --env-file scripts/import.ts
+ */
+
+import type { Email, Event } from "@/types.d.ts";
+import { type Config, config } from "@/utils/config.ts";
 import { EventStorage } from "@utils/db.ts";
+import { isValidEmail } from "@utils/email.ts";
 
 interface GoogleCalendarEvent {
   id: string;
@@ -21,10 +30,6 @@ interface GoogleCalendarEvent {
     dateTime: string;
     timeZone: string;
   };
-}
-
-function isValidEmail(maybeEmail: string): maybeEmail is Email {
-  return maybeEmail.includes("@");
 }
 
 function getEventsUrl(config: Config): URL {

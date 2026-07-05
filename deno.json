@@ -6,7 +6,7 @@
     "build": "vite build",
     "start": "deno serve -A _fresh/server.js",
     "update": "deno run -A -r jsr:@fresh/update .",
-    "parse": "deno run --allow-read --allow-env --allow-net --env-file scripts/parse.ts"
+    "import": "deno run --allow-env --allow-net --env-file scripts/import.ts"
   },
   "lint": {
     "rules": {
