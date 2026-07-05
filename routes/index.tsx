@@ -36,11 +36,11 @@ export default define.page<typeof handler>(({ data }) => {
       // filter past events
       if (
         date <
-        Temporal.Now.instant()
-          .toZonedDateTimeISO(config.timeZone)
-          .startOfDay()
-          .toPlainDate()
-          .toString()
+          Temporal.Now.instant()
+            .toZonedDateTimeISO(config.timeZone)
+            .startOfDay()
+            .toPlainDate()
+            .toString()
       ) {
         return acc;
       }

@@ -27,35 +27,38 @@ export function EventSummary(props: Props) {
     timeStyle: "short",
   });
 
-  const liveMusicBadge = props.event.liveMusic ? (
-    <div class="badge badge-primary badge-xs">Live-Music</div>
-  ) : undefined;
+  const liveMusicBadge = props.event.liveMusic
+    ? <div class="badge badge-primary badge-xs">Live-Music</div>
+    : undefined;
 
-  const lessonsBadge = props.event.lessons ? (
-    <div class="badge badge-secondary badge-xs">Unterricht</div>
-  ) : undefined;
+  const lessonsBadge = props.event.lessons
+    ? <div class="badge badge-secondary badge-xs">Unterricht</div>
+    : undefined;
 
-  const badges =
-    liveMusicBadge || lessonsBadge ? (
+  const badges = liveMusicBadge || lessonsBadge
+    ? (
       <div class="flex flex-row gap-2">
         {liveMusicBadge}
         {lessonsBadge}
       </div>
-    ) : undefined;
+    )
+    : undefined;
 
-  const displayLocation = props.event.location ? (
-    <div class="opacity-60">{props.event.location}</div>
-  ) : undefined;
+  const displayLocation = props.event.location
+    ? <div class="opacity-60">{props.event.location}</div>
+    : undefined;
 
-  const locationLink = props.event.location ? (
-    <a
-      href={`https://maps.google.com/?q=${props.event.location}`}
-      class="btn btn-square btn-ghost"
-      target="_blank"
-    >
-      <IconMap />
-    </a>
-  ) : undefined;
+  const locationLink = props.event.location
+    ? (
+      <a
+        href={`https://maps.google.com/?q=${props.event.location}`}
+        class="btn btn-square btn-ghost"
+        target="_blank"
+      >
+        <IconMap />
+      </a>
+    )
+    : undefined;
 
   return (
     <li class="list-row hover:bg-base-200">

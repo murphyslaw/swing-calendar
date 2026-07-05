@@ -2,8 +2,7 @@
 
 ### Setup
 
-Install Deno:
-https://docs.deno.com/runtime/getting_started/installation
+Install Deno: https://docs.deno.com/runtime/getting_started/installation
 
 Copy and edit `.env` file:
 
