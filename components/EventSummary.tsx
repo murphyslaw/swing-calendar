@@ -1,37 +1,39 @@
 import type { Event } from "@/types.d.ts";
 import { IconMap } from "@components/icons/IconMap.tsx";
+import { config } from "@utils/config.ts";
+import { isBetween } from "@utils/date.ts";
 
 export interface Props {
   event: Event;
 }
 
-export function EventSummary(props: Props) {
-  const locale: string = "de-DE";
-  const timeZone: string = "Europe/Berlin";
+export function EventSummary({ event }: Props) {
+  const locale: string = config.locale;
+  const timeZone: string = config.timeZone;
 
-  const startDate: Temporal.PlainDateTime = Temporal.Instant.from(
-    props.event.start,
+  const startDateTime: Temporal.PlainDateTime = Temporal.Instant.from(
+    event.start,
   )
     .toZonedDateTimeISO(timeZone)
     .toPlainDateTime();
 
-  const start: string = startDate.toLocaleString(locale, {
+  const start: string = startDateTime.toLocaleString(locale, {
     timeStyle: "short",
   });
 
-  const endDate: Temporal.PlainDateTime = Temporal.Instant.from(props.event.end)
+  const endDateTime: Temporal.PlainDateTime = Temporal.Instant.from(event.end)
     .toZonedDateTimeISO(timeZone)
     .toPlainDateTime();
 
-  const end: string = endDate.toLocaleString(locale, {
+  const end: string = endDateTime.toLocaleString(locale, {
     timeStyle: "short",
   });
 
-  const liveMusicBadge = props.event.liveMusic
+  const liveMusicBadge = event.liveMusic
     ? <div class="badge badge-primary badge-xs">Live-Music</div>
     : undefined;
 
-  const lessonsBadge = props.event.lessons
+  const lessonsBadge = event.lessons
     ? <div class="badge badge-secondary badge-xs">Unterricht</div>
     : undefined;
 
@@ -44,14 +46,14 @@ export function EventSummary(props: Props) {
     )
     : undefined;
 
-  const displayLocation = props.event.location
-    ? <div class="opacity-60">{props.event.location}</div>
+  const displayLocation = event.location
+    ? <div class="opacity-60">{event.location}</div>
     : undefined;
 
-  const locationLink = props.event.location
+  const locationLink = event.location
     ? (
       <a
-        href={`https://maps.google.com/?q=${props.event.location}`}
+        href={`https://maps.google.com/?q=${event.location}`}
         class="btn btn-square btn-ghost"
         target="_blank"
       >
@@ -60,18 +62,32 @@ export function EventSummary(props: Props) {
     )
     : undefined;
 
+  const active: boolean = isBetween(
+    Temporal.Now.instant().toZonedDateTimeISO(timeZone).toPlainDateTime(),
+    startDateTime,
+    endDateTime,
+    Temporal.PlainDateTime,
+    true,
+  );
+
+  const timeClasses: string = active
+    ? "text-success opacity-100"
+    : "opacity-30";
+
   return (
     <li class="list-row hover:bg-base-200">
-      <div class="list-col-grow">
-        <div class="text-2xl font-thin opacity-30 tabular-nums">
+      <div
+        class={`list-col-grow text-2xl font-thin tabular-nums ${timeClasses}`}
+      >
+        <div>
           {start} &ndash;
         </div>
 
-        <div class="text-2xl font-thin opacity-30 tabular-nums">{end}</div>
+        <div>{end}</div>
       </div>
 
       <div class="list-col-grow flex flex-col gap-2">
-        <div class="text-lg font-bold">{props.event.summary}</div>
+        <div class="text-lg font-bold">{event.summary}</div>
 
         {displayLocation}
 
