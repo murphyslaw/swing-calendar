@@ -1,2 +1,13 @@
 @import "tailwindcss";
-@plugin "daisyui";
+
+@plugin "daisyui" {
+  themes: retro;
+}
+
+h1 {
+  @apply text-4xl font-bold
+}
+
+h2 {
+  @apply text-2xl
+}
