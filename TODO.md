@@ -1,9 +1,37 @@
+- ✅ project initialization
+  - ✅ vscode setup
+  - ✅ tailwindcss
+  - ✅ daisyUI
+  - ✅ deno fresh
+  - ✅ environment variables
+  - ✅ license
+  - ✅ readme
+- ✅ basic events overview
+  - ✅ group events by day
+  - ✅ display start and end time
+  - ✅ display and link optional location with map icon
+  - ✅ only future events
+  - ✅ range of 7 days
+  - ✅ responsive
+  - ✅ subtle hover effect
+  - ✅ basic neutral colors
 - footer
   - impressum
 - favicon
 - basic event detail page
   - event description
+- ✅ event parser
+  - ✅ fetch from public calendar
+  - ✅ normalize events
+    - ✅ id, start, end, summary, description, creator, location, created,
+      updated
+  - ✅ store events
+- ✅ deployment
+  - ✅ deno deploy
+  - ✅ import events on deploy
 - mark cancelled events
+- ✅ mark active day
+- ✅ mark active events
 - color overhaul
 - regular sync
   - daily cron job
@@ -20,3 +48,4 @@
   - update own event
 - different event types
   - outdoor / indoor
+- swing dance style(s)
