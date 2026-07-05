@@ -1,5 +1,6 @@
 import type { Event } from "@/types.d.ts";
 import { IconMap } from "@components/icons/IconMap.tsx";
+import { IconPlay } from "@components/icons/IconPlay.tsx";
 import { config } from "@utils/config.ts";
 import { isBetween } from "@utils/date.ts";
 
@@ -62,6 +63,15 @@ export function EventSummary({ event }: Props) {
     )
     : undefined;
 
+  const detailsLink = (
+    <a
+      href={`/events/${event.id}`}
+      class="btn btn-square btn-ghost"
+    >
+      <IconPlay />
+    </a>
+  );
+
   const active: boolean = isBetween(
     Temporal.Now.instant().toZonedDateTimeISO(timeZone).toPlainDateTime(),
     startDateTime,
@@ -94,6 +104,7 @@ export function EventSummary({ event }: Props) {
         {badges}
       </div>
 
+      {detailsLink}
       {locationLink}
     </li>
   );
