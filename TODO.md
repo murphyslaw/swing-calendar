@@ -15,11 +15,15 @@
   - ✅ responsive
   - ✅ subtle hover effect
   - ✅ basic neutral colors
-- footer
-  - impressum
-- favicon
-- basic event detail page
-  - event description
+- ✅ footer
+  - ✅ impressum with header
+- improve SEO
+  - favicons
+  - meta tags
+- ✅ basic event detail page
+  - ✅ event description
+  - ✅ live badge when active
+  - ✅ last updated info
 - ✅ event parser
   - ✅ fetch from public calendar
   - ✅ normalize events
@@ -29,10 +33,11 @@
 - ✅ deployment
   - ✅ deno deploy
   - ✅ import events on deploy
-- mark cancelled events
+- mark cancelled events -> status "cancelled"
 - ✅ mark active day
 - ✅ mark active events
 - color overhaul
+  - ✅ DaisyUI retro theme
 - regular sync
   - daily cron job
 - filters
@@ -45,7 +50,13 @@
 - admin
   - login
   - add event
-  - update own event
+  - update own event -> updated
+  - import and update event only if import is more recent
 - different event types
   - outdoor / indoor
 - swing dance style(s)
+- pricing
+- support multiple languages
+  - english
+  - spanish
+  - italian
