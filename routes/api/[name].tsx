@@ -1,4 +1,4 @@
-import { define } from "@/utils.ts";
+import { define } from "@/utils/app.ts";
 
 export const handler = define.handlers({
   GET(ctx) {

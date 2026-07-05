@@ -1,4 +1,4 @@
-import { Event } from "@/types.d.ts";
+import type { Event } from "@/types.d.ts";
 import { IconMap } from "@components/icons/IconMap.tsx";
 
 export interface Props {

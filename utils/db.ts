@@ -1,5 +1,5 @@
-import { Event } from "@/types.d.ts";
-import { config } from "@/utils.ts";
+import type { Event } from "@/types.d.ts";
+import { config } from "@/utils/config.ts";
 
 /**
  * Requires deno.json settings:

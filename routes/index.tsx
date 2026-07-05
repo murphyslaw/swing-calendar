@@ -1,7 +1,8 @@
-import { Event } from "@/types.d.ts";
-import { config, define } from "@/utils.ts";
+import type { Event } from "@/types.d.ts";
+import { define } from "@/utils/app.ts";
 import { EventStorage } from "@/utils/db.ts";
 import { EventSummary } from "@components/EventSummary.tsx";
+import { config } from "@utils/config.ts";
 import { page } from "fresh";
 
 interface Data {

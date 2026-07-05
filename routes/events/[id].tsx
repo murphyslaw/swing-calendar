@@ -1,5 +1,5 @@
-import { Event } from "@/types.d.ts";
-import { define } from "@/utils.ts";
+import type { Event } from "@/types.d.ts";
+import { define } from "@/utils/app.ts";
 import { HttpError, page } from "fresh";
 
 interface Data {

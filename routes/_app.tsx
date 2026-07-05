@@ -1,4 +1,4 @@
-import { define } from "@/utils.ts";
+import { define } from "@/utils/app.ts";
 
 export default define.page(function App({ Component }) {
   return (
