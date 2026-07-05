@@ -17,9 +17,10 @@
   - ✅ basic neutral colors
 - ✅ footer
   - ✅ impressum with header
-- improve SEO
-  - favicons
-  - meta tags
+- ✅ improve SEO
+  - ✅ favicons
+  - ✅ meta tags
+  - ✅ robots.txt
 - ✅ basic event detail page
   - ✅ event description
   - ✅ live badge when active
@@ -60,3 +61,6 @@
   - english
   - spanish
   - italian
+- ✅ about page
+- ✅ how it works page
+- ✅ pwa installable on smartphones
