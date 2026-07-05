@@ -1,7 +1,17 @@
 import { Event } from "@/types.d.ts";
 import { config } from "@/utils.ts";
 
-const kv = await Deno.openKv();
+/**
+ * Requires deno.json settings:
+ *   - compilerOptions.lib: ["deno.unstable"]
+ *   - unstable: ["kv"]
+ */
+
+const kv = config.denoKvDatabaseId
+  ? await Deno.openKv(
+    `https://api.deno.com/v2/databases/${config.denoKvDatabaseId}/connect`,
+  )
+  : await Deno.openKv();
 
 export class EventStorage {
   private static EVENTS_KEY = "events";
