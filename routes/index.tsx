@@ -4,6 +4,7 @@ import { EventStorage } from "@/utils/db.ts";
 import { EventSummary } from "@components/EventSummary.tsx";
 import { config } from "@utils/config.ts";
 import { page } from "fresh";
+import type { JSX } from "preact";
 
 interface Data {
   events: Event[];
@@ -26,8 +27,8 @@ interface GroupedByDate {
 }
 
 export default define.page<typeof handler>(({ data }) => {
-  const eventsGroupedByDate = data.events.reduce(
-    (acc: GroupedByDate, event) => {
+  const eventsGroupedByDate: GroupedByDate = data.events.reduce(
+    (acc: GroupedByDate, event: Event) => {
       const date: string = Temporal.Instant.from(event.start)
         .toZonedDateTimeISO(config.timeZone)
         .toPlainDate()
@@ -56,32 +57,37 @@ export default define.page<typeof handler>(({ data }) => {
     {},
   );
 
-  const groups = Object.keys(eventsGroupedByDate).map((date) => {
-    const plainDate = Temporal.PlainDate.from(date);
+  const groups: JSX.Element[] = Object.keys(eventsGroupedByDate).map(
+    (date: string) => {
+      const plainDate: Temporal.PlainDate = Temporal.PlainDate.from(date);
 
-    const displayDateClasses = Temporal.Now.plainDateISO().equals(plainDate)
-      ? "border-l-4 border-success pl-2"
-      : undefined;
-    const displayDate = (
-      <div class={displayDateClasses}>
-        {plainDate.toLocaleString(config.locale, {
-          dateStyle: "full",
-        })}
-      </div>
-    );
+      const displayDateClasses: string | undefined =
+        Temporal.Now.plainDateISO().equals(plainDate)
+          ? "border-l-4 border-success pl-2"
+          : undefined;
+      const displayDate: JSX.Element = (
+        <div class={displayDateClasses}>
+          {plainDate.toLocaleString(config.locale, {
+            dateStyle: "full",
+          })}
+        </div>
+      );
 
-    const events = eventsGroupedByDate[date].map((event) => (
-      <EventSummary key={event.id} event={event} />
-    ));
+      const events: JSX.Element[] = eventsGroupedByDate[date].map((event) => (
+        <EventSummary key={event.id} event={event} />
+      ));
 
-    return (
-      <ul class="list bg-base-100 rounded-box shadow-md">
-        <li class="p-4 pb-2 text-xs opacity-60 tracking-wide">{displayDate}</li>
+      return (
+        <ul class="list bg-base-100 rounded-box shadow-md">
+          <li class="p-4 pb-2 text-xs opacity-60 tracking-wide">
+            {displayDate}
+          </li>
 
-        {events}
-      </ul>
-    );
-  });
+          {events}
+        </ul>
+      );
+    },
+  );
 
   return <div class="flex flex-col gap-5">{groups}</div>;
 });
