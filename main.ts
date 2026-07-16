@@ -10,7 +10,9 @@ app.use(staticFiles());
 // Include file-system based routes here
 app.fsRoutes();
 
-Deno.cron("Import events every three hours", "0 */3 * * *", async () => {
-  const importer: Importer = new Importer(config);
-  await importer.import();
-});
+if (Deno.cron) {
+  Deno.cron("Import events every three hours", "0 */3 * * *", async () => {
+    const importer: Importer = new Importer(config);
+    await importer.import();
+  });
+}
