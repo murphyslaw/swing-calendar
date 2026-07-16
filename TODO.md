@@ -39,8 +39,7 @@
 - ✅ mark active events
 - color overhaul
   - ✅ DaisyUI retro theme
-- regular sync
-  - daily cron job
+- ✅ regular sync/import job
 - filters
   - only today
   - hide past and future per default
@@ -64,3 +63,4 @@
 - ✅ about page
 - ✅ how it works page
 - ✅ pwa installable on smartphones
+- empty page with hint when no events in selected timeframe
