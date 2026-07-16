@@ -126,7 +126,7 @@ export default define.page<typeof handler>(({ data }) => {
         </li>
       </ul>
 
-      {{ description }}
+      {description}
 
       <div class="divider"></div>
 
