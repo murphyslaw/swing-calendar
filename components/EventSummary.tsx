@@ -82,7 +82,7 @@ export function EventSummary({ event }: Props) {
 
   const timeClasses: string = active
     ? "text-success opacity-100"
-    : "opacity-30";
+    : "opacity-60";
 
   return (
     <li class="list-row hover:bg-base-200">
