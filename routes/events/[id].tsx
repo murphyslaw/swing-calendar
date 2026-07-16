@@ -89,6 +89,11 @@ export default define.page<typeof handler>(({ data }) => {
 
   const timeClasses: string = active ? "text-success" : "";
 
+  const description: JSX.Element = (
+    // deno-lint-ignore react-no-danger
+    <p dangerouslySetInnerHTML={{ __html: event.description }} />
+  );
+
   return (
     <>
       <h2 class="flex gap-2">
@@ -121,7 +126,7 @@ export default define.page<typeof handler>(({ data }) => {
         </li>
       </ul>
 
-      <p dangerouslySetInnerHTML={{ __html: event.description }} />
+      {{ description }}
 
       <div class="divider"></div>
 

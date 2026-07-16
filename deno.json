@@ -8,17 +8,8 @@
     "update": "deno run -A -r jsr:@fresh/update .",
     "import": "deno run --allow-env --allow-net --env-file scripts/import.ts"
   },
-  "lint": {
-    "rules": {
-      "tags": [
-        "fresh",
-        "recommended"
-      ]
-    }
-  },
-  "exclude": [
-    "**/_fresh/*"
-  ],
+  "lint": { "rules": { "tags": ["fresh", "recommended"] } },
+  "exclude": ["**/_fresh/*"],
   "imports": {
     "@/": "./",
     "@components/": "./components/",
@@ -62,9 +53,7 @@
       "noscript",
       "template"
     ],
-    "types": [
-      "vite/client"
-    ]
+    "types": ["vite/client"]
   },
   "unstable": ["kv"]
 }
