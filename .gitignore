@@ -4,4 +4,4 @@ node_modules
 !.env.sample
 !.env.test
 .DS_Store
-db.sqlite
+db.sqlite*
