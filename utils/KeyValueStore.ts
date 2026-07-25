@@ -15,7 +15,9 @@ export class KeyValueStore {
     denoKvDatabaseId: string,
   ): Promise<IKeyValueStore> {
     if (!KeyValueStore.#instance) {
-      KeyValueStore.#instance = await Deno.openKv(denoKvDatabaseId);
+      KeyValueStore.#instance = denoKvDatabaseId
+        ? await Deno.openKv(denoKvDatabaseId)
+        : await Deno.openKv();
     }
 
     return KeyValueStore.#instance;
