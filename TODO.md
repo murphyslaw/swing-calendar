@@ -34,10 +34,10 @@
 - ✅ deployment
   - ✅ deno deploy
   - ✅ import events on deploy
-- mark cancelled events -> status "cancelled"
+- ✅ mark cancelled events -> status "cancelled"
 - ✅ mark active day
 - ✅ mark active events
-- color overhaul
+- ✅ color overhaul
   - ✅ DaisyUI retro theme
 - ✅ regular sync/import job
 - filters
@@ -47,6 +47,7 @@
   - include future
   - with live music
   - with courses
+  - by dance style
 - admin
   - login
   - add event
@@ -64,3 +65,4 @@
 - ✅ how it works page
 - ✅ pwa installable on smartphones
 - empty page with hint when no events in selected timeframe
+- ✅ test importer
