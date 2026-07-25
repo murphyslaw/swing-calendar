@@ -1,31 +1,30 @@
-import type { Email, Event } from "@/types.d.ts";
-import { type Config } from "@/utils/config.ts";
-import { EventStorage } from "@utils/db.ts";
+import type { Config, Email, Event, GoogleCalendarEvent } from "@/types.d.ts";
+import { EventStorage } from "@utils/EventStorage.ts";
 import { isValidEmail } from "@utils/email.ts";
 
-interface GoogleCalendarEvent {
-  id: string;
-  status: string;
-  created: string;
-  updated: string;
-  summary: string;
-  description: string;
-  location?: string;
-  creator: {
-    email: string;
-  };
-  start: {
-    dateTime: string;
-    timeZone: string;
-  };
-  end: {
-    dateTime: string;
-    timeZone: string;
-  };
-}
-
 export class Importer {
-  constructor(private config: Config) {}
+  private static CancelledIndicators: RegExp[] = [
+    /cancelled/i,
+    /canceled/i,
+    /not happening/i,
+  ];
+
+  private eventStorage: EventStorage;
+
+  constructor(private config: Config) {
+    this.eventStorage = config.eventStorage;
+  }
+
+  public async import(): Promise<void> {
+    // 1. Get the events URL
+    const eventsUrl: URL = this.getEventsUrl();
+
+    // 2. Fetch JSON data from the external URL
+    const events: GoogleCalendarEvent[] = await this.fetchEvents(eventsUrl);
+
+    // 3. Loop through events, map them to our schema and import them
+    await this.importEvents(events);
+  }
 
   private getEventsUrl(): URL {
     const timeMin: Temporal.ZonedDateTime = Temporal.Now.zonedDateTimeISO(
@@ -66,7 +65,7 @@ export class Importer {
     eventsUrl: URL,
   ): Promise<GoogleCalendarEvent[]> {
     console.log(`Fetching events from API: ${eventsUrl}...`);
-    const response = await fetch(eventsUrl, {
+    const response: Response = await fetch(eventsUrl, {
       headers: {
         "Accept": "application/json",
       },
@@ -136,8 +135,11 @@ export class Importer {
     const normalizedEvent: Event = {
       id: item.id,
       summary: item.summary.trim(),
-      // Clean HTML tags from Google Calendar description if necessary, or store as-is
-      description: item.description?.trim() ?? "",
+      status:
+        Importer.CancelledIndicators.some((regexp) => regexp.test(item.summary))
+          ? "cancelled"
+          : "active",
+      description: item.description.trim() ?? "",
       start: Temporal.Instant.from(startDate).toZonedDateTimeISO(
         item.start.timeZone,
       ).toInstant().toString(),
@@ -161,7 +163,6 @@ export class Importer {
   }
 
   private async importEvents(events: GoogleCalendarEvent[]): Promise<void> {
-    const eventStorage: EventStorage = new EventStorage();
     let successCount: number = 0;
 
     // Loop through Google Calendar items and map them to our schema
@@ -171,7 +172,7 @@ export class Importer {
       if (!normalizedEvent) continue;
 
       // Save to event storage
-      await eventStorage.set(normalizedEvent);
+      await this.eventStorage.set(normalizedEvent);
       successCount++;
       console.log(
         `✅ Imported: "${normalizedEvent.summary}" (${
@@ -185,32 +186,5 @@ export class Importer {
     console.log(
       `\n🎉 Success! Successfully imported ${successCount} of ${events.length} events into events storage.`,
     );
-  }
-
-  private handleError(error: unknown): never {
-    console.error("❌ Process failed:");
-
-    if (error instanceof Error) {
-      console.error(error.message);
-    } else {
-      console.error(error);
-    }
-
-    Deno.exit(1);
-  }
-
-  public async import(): Promise<void> {
-    try {
-      // 1. Get the events URL
-      const eventsUrl: URL = this.getEventsUrl();
-
-      // 2. Fetch JSON data from the external URL
-      const events: GoogleCalendarEvent[] = await this.fetchEvents(eventsUrl);
-
-      // 3. Loop through events, map them to our schema and import them
-      await this.importEvents(events);
-    } catch (error) {
-      this.handleError(error);
-    }
   }
 }

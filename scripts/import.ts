@@ -10,4 +10,10 @@ import { Importer } from "@/lib/importer.ts";
 import { config } from "@utils/config.ts";
 
 const importer: Importer = new Importer(config);
-await importer.import();
+
+try {
+  await importer.import();
+} catch (error) {
+  console.error("❌ Process failed:", error);
+  Deno.exit(1);
+}

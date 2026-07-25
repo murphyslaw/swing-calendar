@@ -72,7 +72,7 @@ export function EventSummary({ event }: Props) {
     </a>
   );
 
-  const active: boolean = isBetween(
+  const inProgress: boolean = isBetween(
     Temporal.Now.instant().toZonedDateTimeISO(timeZone).toPlainDateTime(),
     startDateTime,
     endDateTime,
@@ -80,24 +80,25 @@ export function EventSummary({ event }: Props) {
     true,
   );
 
-  const timeClasses: string = active
-    ? "text-success opacity-100"
-    : "opacity-60";
+  const eventStatus: Event["status"] = inProgress ? "in-progress" : "active";
 
   return (
-    <li class="list-row hover:bg-base-200">
+    <li
+      class="event-summary list-row"
+      data-event-status={eventStatus}
+    >
       <div
-        class={`list-col-grow text-2xl font-thin tabular-nums ${timeClasses}`}
+        class={`list-col-grow text-2xl font-thin tabular-nums`}
       >
-        <div>
+        <div class="start-time">
           {start} &ndash;
         </div>
 
-        <div>{end}</div>
+        <div class="end-time">{end}</div>
       </div>
 
       <div class="list-col-grow flex flex-col gap-2">
-        <div class="text-lg font-bold">{event.summary}</div>
+        <div class="text-lg font-bold title">{event.summary}</div>
 
         {displayLocation}
 
