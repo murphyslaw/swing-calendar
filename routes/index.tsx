@@ -1,6 +1,5 @@
 import type { Event } from "@/types.d.ts";
 import { define } from "@/utils/app.ts";
-import { EventStorage } from "@/utils/db.ts";
 import { EventSummary } from "@components/EventSummary.tsx";
 import { config } from "@utils/config.ts";
 import { page } from "fresh";
@@ -12,7 +11,7 @@ interface Data {
 
 export const handler = define.handlers({
   async GET() {
-    const events: Data["events"] = await new EventStorage().list();
+    const events: Data["events"] = await config.eventStorage.list();
 
     const data: Data = {
       events,

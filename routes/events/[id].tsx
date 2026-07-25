@@ -5,7 +5,6 @@ import { IconContact } from "@components/icons/IconContact.tsx";
 import { IconMap } from "@components/icons/IconMap.tsx";
 import { config } from "@utils/config.ts";
 import { isBetween } from "@utils/date.ts";
-import { EventStorage } from "@utils/db.ts";
 import { HttpError, page } from "fresh";
 import type { JSX } from "preact";
 
@@ -15,7 +14,7 @@ interface Data {
 
 export const handler = define.handlers({
   async GET(ctx) {
-    const event: Data["event"] | null = await new EventStorage().get(
+    const event: Data["event"] | null = await config.eventStorage.get(
       ctx.params.id,
     );
 

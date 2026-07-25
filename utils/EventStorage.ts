@@ -1,21 +1,23 @@
 import type { Event } from "@/types.d.ts";
 import { config } from "@/utils/config.ts";
-
-/**
- * Requires deno.json settings:
- *   - compilerOptions.lib: ["deno.unstable"]
- *   - unstable: ["kv"]
- */
-
-const kv = config.denoKvDatabaseId
-  ? await Deno.openKv(
-    `https://api.deno.com/v2/databases/${config.denoKvDatabaseId}/connect`,
-  )
-  : await Deno.openKv();
+import type { IKeyValueStore } from "@utils/KeyValueStore.ts";
 
 export class EventStorage {
+  static #instance: EventStorage;
   private static EVENTS_KEY = "events";
   private static EVENTS_BY_DATE_KEY = "events_by_date";
+
+  private constructor(private kv: IKeyValueStore) {}
+
+  public static instance(
+    kv: IKeyValueStore,
+  ): EventStorage {
+    if (!EventStorage.#instance) {
+      EventStorage.#instance = new EventStorage(kv);
+    }
+
+    return EventStorage.#instance;
+  }
 
   /**
    * Save or update an event
@@ -32,7 +34,7 @@ export class EventStorage {
 
     const dateKey = [EventStorage.EVENTS_BY_DATE_KEY, date, event.id];
 
-    await kv.atomic().set(key, event).set(dateKey, event).commit();
+    await this.kv.atomic().set(key, event).set(dateKey, event).commit();
   }
 
   /**
@@ -41,7 +43,7 @@ export class EventStorage {
    * @param id
    */
   public async get(id: Event["id"]): Promise<Event | null> {
-    const result = await kv.get<Event>([EventStorage.EVENTS_KEY, id]);
+    const result = await this.kv.get<Event>([EventStorage.EVENTS_KEY, id]);
 
     return result.value;
   }
@@ -50,7 +52,9 @@ export class EventStorage {
    * List all events (sorted by date chronologically)
    */
   public async list(): Promise<Event[]> {
-    const iter = kv.list<Event>({ prefix: [EventStorage.EVENTS_BY_DATE_KEY] });
+    const iter = this.kv.list<Event>({
+      prefix: [EventStorage.EVENTS_BY_DATE_KEY],
+    });
     const events: Event[] = [];
 
     for await (const result of iter) {
@@ -71,7 +75,7 @@ export class EventStorage {
       .toPlainDateTime()
       .toString();
 
-    await kv.atomic().delete([EventStorage.EVENTS_KEY, event.id]).delete([
+    await this.kv.atomic().delete([EventStorage.EVENTS_KEY, event.id]).delete([
       EventStorage.EVENTS_BY_DATE_KEY,
       date,
       event.id,
