@@ -72,7 +72,7 @@ export function EventSummary({ event }: Props) {
     </a>
   );
 
-  const inProgress: boolean = isBetween(
+  const inProgress: boolean = event.status !== "cancelled" && isBetween(
     Temporal.Now.instant().toZonedDateTimeISO(timeZone).toPlainDateTime(),
     startDateTime,
     endDateTime,
@@ -80,7 +80,9 @@ export function EventSummary({ event }: Props) {
     true,
   );
 
-  const eventStatus: Event["status"] = inProgress ? "in-progress" : "active";
+  const eventStatus: Event["status"] = inProgress
+    ? "in-progress"
+    : event.status;
 
   return (
     <li
